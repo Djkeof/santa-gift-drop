@@ -655,9 +655,9 @@ export class UIManager {
       card.type = 'button';
       card.dataset.skinId = skin.id;
       card.disabled = !unlocked;
-      card.className = `skin-card${isEquipped ? ' equipped' : ''}${
-        unlocked ? '' : ' locked'
-      }`;
+      card.className = `skin-card${skin.id === 'legend' ? ' flagship-skin' : ''}${
+        isEquipped ? ' equipped' : ''
+      }${unlocked ? '' : ' locked'}`;
 
       const top = document.createElement('div');
       top.className = 'skin-preview-row';
