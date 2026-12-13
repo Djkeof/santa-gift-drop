@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96">
+  <defs>
+    <linearGradient id="gingerBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97736"/>
+      <stop offset="100%" stop-color="#9A4918"/>
+    </linearGradient>
+    <linearGradient id="candyRunner" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#EF4444"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 78 H112 C126 78 134 70 134 61 C134 55 128 52 124 55 C121 57 123 63 118 66 C114 69 107 70 98 70 H18 C12 70 10 78 16 78 Z" fill="url(#candyRunner)"/>
+  <rect x="34" y="62" width="5" height="12" rx="2" fill="#FDE68A"/>
+  <rect x="78" y="62" width="5" height="12" rx="2" fill="#FDE68A"/>
+  <ellipse cx="36" cy="42" rx="20" ry="18" fill="#B45309"/>
+  <circle cx="44" cy="24" r="7" fill="#FB7185"/>
+  <circle cx="72" cy="34" r="11" fill="#FFD6BA"/>
+  <path d="M56 44 Q72 38 86 46 L88 60 H54 Z" fill="#16A34A"/>
+  <path d="M63 36 Q72 52 83 37 Q84 32 78 34 Q73 37 68 34 Q63 32 63 36 Z" fill="#FFFFFF"/>
+  <path d="M60 28 Q70 11 84 26 Z" fill="#DC2626"/>
+  <rect x="59" y="26" width="25" height="5" rx="2.5" fill="#FFFBEB"/>
+  <circle cx="58" cy="24" r="4" fill="#FFFBEB"/>
+  <circle cx="76" cy="31" r="1.5" fill="#2B1B17"/>
+  <path d="M18 38 C14 38 14 64 32 64 H94 C109 64 118 52 118 41 C118 35 111 35 108 40 C104 46 96 47 86 47 H46 C36 47 32 38 18 38 Z" fill="url(#gingerBody)" stroke="#FFFBEB" stroke-width="3" stroke-dasharray="6 3"/>
+  <!-- Icing Gumdrops -->
+  <circle cx="40" cy="54" r="3.5" fill="#EF4444"/>
+  <circle cx="56" cy="55" r="3.5" fill="#22C55E"/>
+  <circle cx="72" cy="55" r="3.5" fill="#FFE066"/>
+  <circle cx="88" cy="54" r="3.5" fill="#38BDF8"/>
+  <path d="M114 46 Q142 53 168 45" fill="none" stroke="#FFFBEB" stroke-width="2.4" stroke-dasharray="4 2"/>
+  <path d="M183 25 L179 13 M181 18 L175 16 M188 25 L193 12 M191 18 L197 15" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M158 57 L146 69 M166 58 L158 72 M186 56 L198 68 M192 55 L206 63" stroke="#9A4918" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="174" cy="51" rx="20" ry="11" fill="#C26A2B"/>
+  <circle cx="154" cy="48" r="4" fill="#FFFBEB"/>
+  <path d="M184 48 L192 31 L202 34 L193 53 Z" fill="#C26A2B"/>
+  <ellipse cx="195" cy="31" rx="11" ry="7.5" fill="#D97736"/>
+  <path d="M184 44 L195 48" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="192" cy="49" r="3.2" fill="#FFE066"/>
+  <circle cx="197" cy="29" r="1.7" fill="#1F130B"/>
+  <circle cx="207" cy="31" r="4.2" fill="#FB7185"/>
+</svg>

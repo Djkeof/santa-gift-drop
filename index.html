@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1730" />
+    <link rel="icon" type="image/svg+xml" href="./assets/sprites/santa.svg" />
+    <title>圣诞老人空投礼物 · Santa Gift Drop</title>
+  </head>
+  <body>
+    <div id="app" class="game-shell">
+      <canvas id="game-canvas" aria-label="圣诞老人空投礼物游戏画布"></canvas>
+
+      <!-- Top HUD -->
+      <header id="hud-bar" class="hud-bar hidden">
+        <div class="hud-group hud-left">
+          <div id="hud-stage-pill" class="hud-pill stage-pill">
+            <strong id="hud-stage-progress" class="hud-value">第1关 · 🏠 0/6</strong>
+          </div>
+          <div class="hud-pill score-pill">
+            <span class="hud-label">得分</span>
+            <strong id="hud-score" class="hud-value">0</strong>
+          </div>
+          <div id="hud-mult-pill" class="hud-pill mult-pill hidden">
+            <strong id="hud-mult">x1.25</strong>
+          </div>
+          <div id="hud-combo-pill" class="hud-pill combo-pill hidden">
+            <strong id="hud-combo">连击 x2</strong>
+          </div>
+          <div id="hud-fever-pill" class="hud-pill fever-pill hidden">
+            <strong id="hud-fever">⭐ 狂热 8s</strong>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-pill timer-pill">
+            <span class="hud-icon">🎄</span>
+            <strong id="hud-timer" class="hud-value">00:45</strong>
+          </div>
+          <div class="hud-pill wind-pill">
+            <span id="hud-wind" class="wind-text">微风 · 0</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div id="hud-hearts" class="hearts-row" aria-label="生命值"></div>
+          <button
+            id="btn-mute"
+            type="button"
+            class="icon-btn"
+            title="音乐与音效开关 (M)"
+            aria-label="音乐与音效开关"
+          >
+            🔊
+          </button>
+          <button
+            id="btn-pause"
+            type="button"
+            class="icon-btn"
+            title="暂停游戏 (P)"
+            aria-label="暂停游戏"
+          >
+            ⏸️
+          </button>
+        </div>
+      </header>
+
+      <!-- Bottom 4-Skill Action Bar (Desktop clickable + Mobile touch friendly) -->
+      <div id="skill-dock" class="skill-dock hidden" aria-label="主动技能栏">
+        <button id="btn-skill-dash" type="button" class="skill-btn dash-skill">
+          <span class="skill-key">Shift</span>
+          <span class="skill-name">💨 冲刺</span>
+          <span id="cd-dash" class="skill-cd">就绪</span>
+        </button>
+        <button id="btn-skill-shield" type="button" class="skill-btn shield-skill">
+          <span class="skill-key">Q</span>
+          <span class="skill-name">🛡️ 护盾</span>
+          <span id="cd-shield" class="skill-cd">就绪</span>
+        </button>
+        <button id="btn-skill-elf" type="button" class="skill-btn elf-skill">
+          <span class="skill-key">E</span>
+          <span class="skill-name">🧝 精灵</span>
+          <span id="cd-elf" class="skill-cd">就绪</span>
+        </button>
+        <button id="btn-skill-right" type="button" class="skill-btn right-skill">
+          <span class="skill-key">右键</span>
+          <span id="label-right-skill" class="skill-name">✨ 绝技</span>
+          <span id="cd-right" class="skill-cd">就绪</span>
+        </button>
+      </div>
+
+      <!-- Mobile / Touch On-Screen Controls -->
+      <div id="touch-controls" class="touch-controls hidden">
+        <div class="dpad-cluster" aria-label="雪橇方向控制">
+          <button type="button" class="touch-dir-btn" data-dir="left" aria-label="向左">
+            ◀
+          </button>
+          <div class="dpad-vertical">
+            <button type="button" class="touch-dir-btn small" data-dir="up" aria-label="向上">
+              ▲
+            </button>
+            <button type="button" class="touch-dir-btn small" data-dir="down" aria-label="向下">
+              ▼
+            </button>
+          </div>
+          <button type="button" class="touch-dir-btn" data-dir="right" aria-label="向右">
+            ▶
+          </button>
+        </div>
+
+        <button id="btn-touch-drop" type="button" class="touch-drop-btn">
+          <img src="./assets/sprites/gift-red.svg" alt="" class="btn-gift-icon" />
+          <span>空投礼物</span>
+        </button>
+      </div>
+
+      <!-- Start / Level Select & Sleigh Hangar Modal -->
+      <section id="modal-start" class="overlay-backdrop">
+        <div class="modal-card start-card">
+          <div class="hero-badge">
+            <img
+              id="hero-sleigh-img"
+              src="./assets/sprites/santa-sleigh.svg"
+              alt="当前装备圣诞雪橇"
+              class="hero-sleigh"
+            />
+          </div>
+          <h1 class="game-title">圣诞老人空投礼物</h1>
+          <p id="hero-skin-subtitle" class="game-subtitle">
+            当前座驾：经典红金雪橇 · 平安夜极光闯关
+          </p>
+
+          <!-- Mode Tabs -->
+          <div class="modal-tabs" role="tablist">
+            <button
+              id="tab-levels"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="tab-btn active"
+            >
+              🗺️ 关卡选图
+            </button>
+            <button
+              id="tab-hangar"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="tab-btn"
+            >
+              🛷 雪橇机库 (7)
+            </button>
+            <span id="total-stars-badge" class="stars-summary">⭐ 0 / 18</span>
+          </div>
+
+          <!-- Panel 1: Level Selector + Optional Tutorial + Endless Affixes -->
+          <div id="panel-levels" class="tab-panel">
+            <!-- Non-mandatory Tutorial Entry -->
+            <button id="btn-tutorial" type="button" class="tutorial-banner-btn">
+              <span class="tutorial-left">
+                <strong>🎓 新手教学关（不强制）</strong>
+                <span id="tutorial-sub-text">完成即免费赠送「🍪 姜饼驯鹿雪橇」</span>
+              </span>
+              <span id="tutorial-badge" class="tutorial-pill">🎁 领雪橇</span>
+            </button>
+
+            <div id="level-grid" class="level-grid" role="listbox" aria-label="关卡选择"></div>
+
+            <!-- Custom Endless Affixes Selector (Shown when Endless Mode is selected) -->
+            <div id="affix-panel" class="affix-panel hidden">
+              <div class="affix-header">
+                <strong>⚙️ 自定义无尽词缀挑战（自由多选）</strong>
+                <span id="affix-mult-badge" class="affix-mult-badge">倍率 x1.00</span>
+              </div>
+              <div id="affix-grid" class="affix-grid"></div>
+            </div>
+
+            <div id="selected-level-brief" class="level-brief">
+              <div class="brief-top">
+                <strong id="brief-title">第 1 关 · 宁静雪村</strong>
+                <span id="brief-tag" class="brief-tag">入门进阶 · 巡逻夜枭</span>
+              </div>
+              <p id="brief-desc" class="brief-desc"></p>
+              <div id="brief-meta" class="brief-meta"></div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Sleigh Hangar -->
+          <div id="panel-hangar" class="tab-panel hidden">
+            <div id="skin-grid" class="skin-grid" role="listbox" aria-label="雪橇涂装机库"></div>
+            <div class="cheat-bar">
+              <input
+                id="input-cheat-code"
+                type="text"
+                class="cheat-input"
+                placeholder="🔑 输入作弊码解锁全部雪橇..."
+                maxlength="24"
+                autocomplete="off"
+              />
+              <button id="btn-redeem-cheat" type="button" class="cheat-btn">
+                ✨ 兑换
+              </button>
+            </div>
+            <p id="cheat-feedback" class="cheat-feedback hidden"></p>
+            <p class="hangar-tip">
+              🎁 完成教学、击败 BOSS、收集星数或输入作弊码解锁全部 7 款雪橇！
+            </p>
+          </div>
+
+          <div class="controls-hint">
+            <span>💻 <strong>键鼠：</strong>WASD移动 · 空格/左键空投 · <strong>Shift冲刺 · Q护盾 · E精灵 · 右键绝技</strong></span>
+            <span>📱 <strong>触屏：</strong>左下方向/拖动移动 · 右下空投 · 底部 4 技能键一键释放</span>
+          </div>
+
+          <button id="btn-start-game" type="button" class="primary-cta" disabled>
+            正在装载圣诞礼物...
+          </button>
+
+          <footer class="credits-note">
+            <span>历史最高分：<strong id="start-best-score">0</strong> · 音乐：<em>Jingle Bells</em> (CC BY 3.0)</span>
+            <button id="btn-reset-progress" type="button" class="reset-link-btn">
+              🗑️ 重置积分
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Pause Modal -->
+      <section id="modal-pause" class="overlay-backdrop hidden">
+        <div class="modal-card compact-card">
+          <h2>❄️ 派送暂停中</h2>
+          <p id="pause-stage-label" class="modal-desc">当前关卡：第 1 关 · 宁静雪村</p>
+          <div class="modal-actions">
+            <button id="btn-resume" type="button" class="primary-cta">继续派送</button>
+            <button id="btn-restart-from-pause" type="button" class="secondary-cta">
+              🔄 重新挑战本关
+            </button>
+            <button id="btn-menu-from-pause" type="button" class="secondary-cta">
+              🗺️ 返回选关与机库
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settlement / Stage Clear Modal -->
+      <section id="modal-end" class="overlay-backdrop hidden">
+        <div class="modal-card end-card">
+          <div id="end-stars-row" class="end-stars-row hidden" aria-label="通关星级"></div>
+          <div id="end-badge" class="rank-medal">S</div>
+          <h2 id="end-title">🎉 关卡完成！</h2>
+          <p id="end-rank-title" class="rank-subtitle">第 1 关 · 宁静雪村</p>
+          <p id="end-bonus-line" class="bonus-line hidden"></p>
+          <div id="end-unlock-banner" class="unlock-banner hidden"></div>
+
+          <div class="stats-grid">
+            <div class="stat-box highlight">
+              <span class="stat-label">本局得分</span>
+              <strong id="end-score" class="stat-num">0</strong>
+              <span id="end-new-record" class="record-tag hidden">新纪录!</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">关卡最高</span>
+              <strong id="end-best" class="stat-num">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">点亮小屋</span>
+              <strong id="end-delivered" class="stat-num">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">最高连击</span>
+              <strong id="end-combo" class="stat-num">0</strong>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="btn-next-level" type="button" class="primary-cta hidden">
+              🚀 下一关
+            </button>
+            <button id="btn-open-card" type="button" class="card-cta">
+              🖼️ 生成并保存圣诞成绩贺卡
+            </button>
+            <button id="btn-play-again" type="button" class="primary-cta">
+              🔄 重玩本关
+            </button>
+            <button id="btn-back-levels" type="button" class="secondary-cta">
+              🗺️ 返回选关与机库
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Christmas Postcard Preview & Save Modal -->
+      <section id="modal-card" class="overlay-backdrop hidden">
+        <div class="modal-card postcard-modal">
+          <h3>🎄 你的专属圣诞成绩贺卡</h3>
+          <div class="postcard-preview-wrap">
+            <img id="postcard-preview-img" alt="圣诞成绩贺卡预览" class="postcard-img" />
+          </div>
+          <div class="postcard-actions">
+            <button id="btn-save-card" type="button" class="primary-cta">
+              ⬇️ 一键保存高清贺卡 (PNG)
+            </button>
+            <button id="btn-share-card" type="button" class="card-cta">
+              📤 分享给好友
+            </button>
+            <button id="btn-close-card" type="button" class="secondary-cta">
+              返回结算页
+            </button>
+          </div>
+          <p id="card-feedback-tip" class="card-feedback hidden"></p>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

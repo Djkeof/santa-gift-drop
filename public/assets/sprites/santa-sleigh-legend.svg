@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96">
+  <defs>
+    <linearGradient id="legendBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="50%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="starTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="50%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <radialGradient id="starNoseGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#EC4899" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Celestial Halo Wings behind Sleigh -->
+  <path d="M26 38 Q48 8 88 24 Q60 28 48 44 Z" fill="#FDE047" opacity="0.35"/>
+
+  <path d="M16 78 H112 C126 78 134 70 134 61 C134 55 128 52 124 55 C121 57 123 63 118 66 C114 69 107 70 98 70 H18 C12 70 10 78 16 78 Z" fill="url(#starTrim)"/>
+  <rect x="34" y="62" width="5" height="12" rx="2" fill="#F472B6"/>
+  <rect x="78" y="62" width="5" height="12" rx="2" fill="#F472B6"/>
+
+  <ellipse cx="36" cy="42" rx="20" ry="18" fill="#4C1D95"/>
+  <path d="M22 31 Q36 22 50 31 L46 39 Q36 35 26 39 Z" fill="#7C3AED"/>
+  <rect x="38" y="20" width="13" height="12" rx="2" fill="#F472B6" transform="rotate(14 38 20)"/>
+  <rect x="43" y="20" width="3" height="12" fill="#FFE066" transform="rotate(14 38 20)"/>
+
+  <circle cx="72" cy="34" r="11" fill="#FFD6BA"/>
+  <path d="M56 44 Q72 38 86 46 L88 60 H54 Z" fill="#7E22CE"/>
+  <path d="M63 36 Q72 52 83 37 Q84 32 78 34 Q73 37 68 34 Q63 32 63 36 Z" fill="#FFFFFF"/>
+  <path d="M60 28 Q70 10 84 26 Z" fill="#9333EA"/>
+  <rect x="59" y="26" width="25" height="5" rx="2.5" fill="#FFE066"/>
+  <circle cx="58" cy="24" r="4.5" fill="#FDE047"/>
+  <circle cx="76" cy="31" r="1.5" fill="#1E1B4B"/>
+  <circle cx="79" cy="34" r="2.2" fill="#F472B6" opacity="0.75"/>
+
+  <path d="M18 38 C14 38 14 64 32 64 H94 C109 64 118 52 118 41 C118 35 111 35 108 40 C104 46 96 47 86 47 H46 C36 47 32 38 18 38 Z" fill="url(#legendBody)" stroke="url(#starTrim)" stroke-width="2.6"/>
+  <rect x="17" y="35" width="32" height="6" rx="3" fill="#FFFBEB"/>
+  <!-- Star Crest -->
+  <polygon points="72,49 74.5,54 80,54.5 76,58 77,63 72,60 67,63 68,58 64,54.5 69.5,54" fill="#FFE066"/>
+
+  <path d="M114 46 Q142 53 168 45" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="4 2"/>
+
+  <!-- Twin Star-Reindeer silhouette effect -->
+  <ellipse cx="164" cy="44" rx="18" ry="9" fill="#A855F7" opacity="0.48"/>
+  <path d="M183 25 L179 11 M181 18 L175 16 M188 25 L193 10 M191 18 L197 14" stroke="#FFE066" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M158 57 L146 69 M166 58 L158 72 M186 56 L198 68 M192 55 L206 63" stroke="#E9D5FF" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="174" cy="51" rx="20" ry="11" fill="#F5F3FF"/>
+  <circle cx="154" cy="48" r="4" fill="#FFE066"/>
+  <path d="M184 48 L192 31 L202 34 L193 53 Z" fill="#F5F3FF"/>
+  <ellipse cx="195" cy="31" rx="11" ry="7.5" fill="#FFFFFF"/>
+  <path d="M184 44 L195 48" stroke="#EC4899" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="192" cy="49" r="3.6" fill="#FFE066"/>
+  <circle cx="197" cy="29" r="1.7" fill="#3B0764"/>
+  <circle cx="207" cy="31" r="10.5" fill="url(#starNoseGlow)"/>
+  <circle cx="207" cy="31" r="3.8" fill="#F472B6"/>
+  <circle cx="206" cy="29.8" r="1.4" fill="#FFFFFF"/>
+</svg>

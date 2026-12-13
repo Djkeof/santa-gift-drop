@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64">
+  <!-- Hang Glider Wing -->
+  <path d="M6 26 L40 8 L74 26 L40 20 Z" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="2"/>
+  <line x1="40" y1="14" x2="40" y2="34" stroke="#CBD5E1" stroke-width="2.5"/>
+  <line x1="22" y1="22" x2="36" y2="38" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="58" y1="22" x2="44" y2="38" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Mischievous Goblin -->
+  <ellipse cx="40" cy="46" rx="13" ry="10" fill="#15803D"/>
+  <polygon points="22,36 31,35 30,42" fill="#4ADE80"/>
+  <polygon points="58,36 49,35 50,42" fill="#4ADE80"/>
+  <circle cx="40" cy="36" r="10" fill="#4ADE80"/>
+  <!-- Evil Yellow Eyes -->
+  <ellipse cx="36" cy="35" rx="2.6" ry="1.8" fill="#FEF08A"/>
+  <ellipse cx="44" cy="35" rx="2.6" ry="1.8" fill="#FEF08A"/>
+  <circle cx="35.5" cy="35" r="1.1" fill="#DC2626"/>
+  <circle cx="43.5" cy="35" r="1.1" fill="#DC2626"/>
+  <!-- Grin -->
+  <path d="M35 41 Q40 44 45 40" fill="none" stroke="#14532D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Stolen Sack -->
+  <circle cx="52" cy="49" r="7" fill="#92400E" stroke="#F59E0B" stroke-width="1.5"/>
+</svg>
