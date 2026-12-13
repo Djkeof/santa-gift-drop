@@ -68,53 +68,55 @@
         </div>
       </header>
 
-      <!-- Bottom 4-Skill Action Bar (Desktop clickable + Mobile touch friendly) -->
-      <div id="skill-dock" class="skill-dock hidden" aria-label="主动技能栏">
-        <button id="btn-skill-dash" type="button" class="skill-btn dash-skill">
-          <span class="skill-key">Shift</span>
-          <span class="skill-name">💨 冲刺</span>
-          <span id="cd-dash" class="skill-cd">就绪</span>
-        </button>
-        <button id="btn-skill-shield" type="button" class="skill-btn shield-skill">
-          <span class="skill-key">Q</span>
-          <span class="skill-name">🛡️ 护盾</span>
-          <span id="cd-shield" class="skill-cd">就绪</span>
-        </button>
-        <button id="btn-skill-elf" type="button" class="skill-btn elf-skill">
-          <span class="skill-key">E</span>
-          <span class="skill-name">🧝 精灵</span>
-          <span id="cd-elf" class="skill-cd">就绪</span>
-        </button>
-        <button id="btn-skill-right" type="button" class="skill-btn right-skill">
-          <span class="skill-key">右键</span>
-          <span id="label-right-skill" class="skill-name">✨ 绝技</span>
-          <span id="cd-right" class="skill-cd">就绪</span>
-        </button>
+      <!-- Bottom-Left Virtual Analog Joystick (Touch / Mobile) -->
+      <div id="joystick-zone" class="joystick-zone hidden" aria-label="雪橇移动摇杆">
+        <div id="virtual-joystick" class="joystick-base">
+          <div class="joystick-ring"></div>
+          <div id="joystick-knob" class="joystick-knob">🛷</div>
+        </div>
       </div>
 
-      <!-- Mobile / Touch On-Screen Controls -->
-      <div id="touch-controls" class="touch-controls hidden">
-        <div class="dpad-cluster" aria-label="雪橇方向控制">
-          <button type="button" class="touch-dir-btn" data-dir="left" aria-label="向左">
-            ◀
+      <!-- Bottom-Right Skill & Drop Action Cluster -->
+      <div id="right-action-dock" class="right-action-dock hidden" aria-label="右下角技能与空投按键区">
+        <div class="skill-grid-pad" aria-label="主动技能栏">
+          <button id="btn-skill-dash" type="button" class="skill-btn dash-skill">
+            <span class="skill-key">Shift</span>
+            <span class="skill-name">💨 冲刺</span>
+            <span id="cd-dash" class="skill-cd">就绪</span>
           </button>
-          <div class="dpad-vertical">
-            <button type="button" class="touch-dir-btn small" data-dir="up" aria-label="向上">
-              ▲
-            </button>
-            <button type="button" class="touch-dir-btn small" data-dir="down" aria-label="向下">
-              ▼
-            </button>
-          </div>
-          <button type="button" class="touch-dir-btn" data-dir="right" aria-label="向右">
-            ▶
+          <button id="btn-skill-shield" type="button" class="skill-btn shield-skill">
+            <span class="skill-key">Q</span>
+            <span class="skill-name">🛡️ 护盾</span>
+            <span id="cd-shield" class="skill-cd">就绪</span>
+          </button>
+          <button id="btn-skill-elf" type="button" class="skill-btn elf-skill">
+            <span class="skill-key">E</span>
+            <span class="skill-name">🧝 精灵</span>
+            <span id="cd-elf" class="skill-cd">就绪</span>
+          </button>
+          <button id="btn-skill-right" type="button" class="skill-btn right-skill">
+            <span class="skill-key">右键</span>
+            <span id="label-right-skill" class="skill-name">✨ 绝技</span>
+            <span id="cd-right" class="skill-cd">就绪</span>
           </button>
         </div>
 
-        <button id="btn-touch-drop" type="button" class="touch-drop-btn">
+        <button id="btn-touch-drop" type="button" class="touch-drop-btn" aria-label="空投礼物">
           <img src="./assets/sprites/gift-red.svg" alt="" class="btn-gift-icon" />
-          <span>空投礼物</span>
+          <span>空投</span>
         </button>
+      </div>
+
+      <!-- Mobile Portrait -> Landscape Rotation Prompt -->
+      <div id="rotate-overlay" class="rotate-overlay" aria-live="polite">
+        <div class="rotate-card">
+          <div class="rotate-phone-icon">📱</div>
+          <h2>请将手机横屏游玩</h2>
+          <p>横屏视野更宽阔，左下模拟摇杆 + 右下技能键操作更顺手！</p>
+          <button id="btn-dismiss-rotate" type="button" class="secondary-cta">
+            仍以竖屏继续
+          </button>
+        </div>
       </div>
 
       <!-- Start / Level Select & Sleigh Hangar Modal -->
@@ -212,7 +214,7 @@
 
           <div class="controls-hint">
             <span>💻 <strong>键鼠：</strong>WASD移动 · 空格/左键空投 · <strong>Shift冲刺 · Q护盾 · E精灵 · 右键绝技</strong></span>
-            <span>📱 <strong>触屏：</strong>左下方向/拖动移动 · 右下空投 · 底部 4 技能键一键释放</span>
+            <span>📱 <strong>手机横屏：</strong>左下模拟摇杆移动 · 右下角释放空投与 4 项技能</span>
           </div>
 
           <button id="btn-start-game" type="button" class="primary-cta" disabled>

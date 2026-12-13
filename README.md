@@ -1,6 +1,6 @@
 # 🎅 圣诞老人空投礼物 (Santa Gift Drop)
 
-基于 **TypeScript + Vite + HTML5 Canvas** 构建的圣诞主题街机闯关网页游戏，原生适配 **PC 浏览器** 与 **手机浏览器**。
+基于 **TypeScript + Vite + HTML5 Canvas** 构建的圣诞主题街机闯关网页游戏，原生适配 **PC 浏览器** 与 **手机横屏浏览器**（左下 360° 虚拟摇杆 + 右下技能与空投按键区 + 竖屏旋转引导）。
 
 ## ⚡ 四项主动技能体系（PC + 手机全适配）
 
@@ -68,11 +68,14 @@ src/
 │   ├── EnemyAI.ts               # 6 类主动机动敌人与 BOSS 飞艇状态机
 │   ├── GameEngine.ts            # 四技能、精灵助战、房屋加成、词缀与教学逻辑
 │   ├── LevelProgressStore.ts    # 星级、教学/BOSS 解锁状态、词缀与涂装持久化
-│   └── WorldSpawner.ts          # 4 类圣诞建筑与 6 类敌群生成器
-├── input/InputController.ts     # Shift/Q/E/右键/空格与触屏统一输入抽象
-├── render/GameRenderer.ts       # 四类建筑、残影、护盾穹顶、精灵与教学清单渲染
+│   └── WorldSpawner.ts          # 8 类圣诞建筑、街景人群与 6 类敌群生成器
+├── input/InputController.ts     # 键盘、鼠标与 360° 模拟摇杆统一输入抽象
+├── render/
+│   ├── GameRenderer.ts          # 建筑、残影、护盾穹顶、精灵与教学清单渲染
+│   └── StreetRenderer.ts        # 路灯、集市摊位、叮当电车与欢呼人群渲染
 ├── ui/
 │   ├── CardGenerator.ts         # 离屏 Canvas 圣诞成绩贺卡 PNG 生成与分享器
-│   └── UIManager.ts             # 选关/词缀/7款机库/4技能栏/贺卡预览弹窗管理
+│   ├── JoystickControl.ts       # 移动端左下 360° 多点触控虚拟摇杆组件
+│   └── UIManager.ts             # 选关/词缀/7款机库/右下技能栏/横屏引导管理
 └── main.ts                      # 组合入口与主循环
 ```

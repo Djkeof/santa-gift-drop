@@ -182,34 +182,98 @@ body {
   background: rgba(30, 52, 90, 0.9);
 }
 
-/* 4-Skill Action Bar */
-.skill-dock {
+/* Bottom-Left Virtual Analog Joystick */
+.joystick-zone {
   position: absolute;
-  left: 50%;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.joystick-base {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(13, 25, 48, 0.62) 75%
+  );
+  border: 2px solid rgba(255, 240, 185, 0.36);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  justify-content: center;
+  touch-action: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.joystick-base.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(255, 224, 102, 0.35);
+}
+
+.joystick-ring {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.joystick-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff4d6d, #c81932);
+  border: 2px solid #fff3b0;
+  box-shadow: 0 4px 14px rgba(224, 30, 55, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Bottom-Right Skill & Drop Action Cluster */
+.right-action-dock {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.skill-grid-pad {
+  display: grid;
+  grid-template-columns: repeat(2, 74px);
+  gap: 7px;
+  padding: 6px;
   border-radius: 18px;
-  background: rgba(9, 18, 38, 0.72);
+  background: rgba(9, 18, 38, 0.66);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(10px);
-  z-index: 14;
+  pointer-events: auto;
 }
 
 .skill-btn {
   position: relative;
-  min-width: 78px;
-  padding: 6px 10px;
-  border-radius: 12px;
+  min-width: 0;
+  padding: 6px 5px;
+  border-radius: 13px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(30, 52, 90, 0.72);
   color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 1px;
   cursor: pointer;
   transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
@@ -225,22 +289,22 @@ body {
 
 .skill-btn.dash-skill {
   border-color: rgba(103, 232, 249, 0.55);
-  background: linear-gradient(145deg, rgba(14, 116, 144, 0.8), rgba(15, 23, 42, 0.88));
+  background: linear-gradient(145deg, rgba(14, 116, 144, 0.82), rgba(15, 23, 42, 0.88));
 }
 
 .skill-btn.shield-skill {
   border-color: rgba(56, 189, 248, 0.55);
-  background: linear-gradient(145deg, rgba(29, 78, 216, 0.8), rgba(15, 23, 42, 0.88));
+  background: linear-gradient(145deg, rgba(29, 78, 216, 0.82), rgba(15, 23, 42, 0.88));
 }
 
 .skill-btn.elf-skill {
   border-color: rgba(134, 239, 172, 0.55);
-  background: linear-gradient(145deg, rgba(21, 128, 61, 0.8), rgba(15, 23, 42, 0.88));
+  background: linear-gradient(145deg, rgba(21, 128, 61, 0.82), rgba(15, 23, 42, 0.88));
 }
 
 .skill-btn.right-skill {
   border-color: rgba(255, 224, 102, 0.65);
-  background: linear-gradient(145deg, rgba(147, 51, 234, 0.85), rgba(190, 24, 93, 0.85));
+  background: linear-gradient(145deg, rgba(147, 51, 234, 0.86), rgba(190, 24, 93, 0.86));
 }
 
 .skill-btn.cooling {
@@ -254,105 +318,131 @@ body {
 }
 
 .skill-key {
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   font-weight: 800;
   color: #fde68a;
   letter-spacing: 0.03em;
 }
 
 .skill-name {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .skill-cd {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   color: #bae6fd;
   font-variant-numeric: tabular-nums;
 }
 
-/* Mobile Touch Controls */
-.touch-controls {
-  position: absolute;
-  left: max(12px, env(safe-area-inset-left));
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(76px, calc(env(safe-area-inset-bottom) + 74px));
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  pointer-events: none;
-  z-index: 12;
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  .touch-controls {
-    display: none;
-  }
-}
-
-.dpad-cluster {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  pointer-events: auto;
-}
-
-.dpad-vertical {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.touch-dir-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(13, 25, 48, 0.62);
-  color: #f8fafc;
-  font-size: 1rem;
-  font-weight: 800;
-  backdrop-filter: blur(8px);
-  cursor: pointer;
-}
-
-.touch-dir-btn.small {
-  width: 42px;
-  height: 36px;
-  font-size: 0.88rem;
-}
-
-.touch-dir-btn.active,
-.touch-dir-btn:active {
-  background: rgba(255, 224, 102, 0.34);
-  border-color: var(--gold);
-  transform: scale(0.94);
-}
-
 .touch-drop-btn {
   pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 12px 18px;
-  border-radius: 999px;
-  border: 2px solid rgba(255, 240, 168, 0.78);
-  background: linear-gradient(135deg, #ff3b5c, #c81932);
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 240, 168, 0.86);
+  background: radial-gradient(circle at 35% 30%, #ff5c77, #d91c38 72%, #991026);
   color: #fff;
-  font-size: 0.96rem;
-  font-weight: 800;
-  box-shadow: 0 8px 22px rgba(224, 30, 55, 0.48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(224, 30, 55, 0.56);
   cursor: pointer;
 }
 
 .touch-drop-btn:active {
-  transform: scale(0.94);
+  transform: scale(0.92);
 }
 
 .btn-gift-icon {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
+}
+
+/* Desktop Mouse Layout: hide touch joystick & big drop button; show sleek horizontal 4-skill bar at bottom-right */
+@media (hover: hover) and (pointer: fine) and (min-width: 960px) {
+  .joystick-zone,
+  .touch-drop-btn {
+    display: none;
+  }
+
+  .skill-grid-pad {
+    grid-template-columns: repeat(4, 80px);
+    gap: 8px;
+    padding: 6px 8px;
+  }
+}
+
+/* Mobile Portrait Rotate Prompt */
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 11, 26, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 60;
+}
+
+.rotate-overlay.dismissed {
+  display: none !important;
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .rotate-overlay {
+    display: flex;
+  }
+}
+
+.rotate-card {
+  width: min(320px, 100%);
+  padding: 24px 20px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(19, 36, 68, 0.96), rgba(10, 19, 38, 0.98));
+  border: 1px solid rgba(255, 224, 102, 0.35);
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+}
+
+.rotate-phone-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  display: inline-block;
+  animation: rotatePhoneHint 2.2s ease-in-out infinite;
+}
+
+.rotate-card h2 {
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.rotate-card p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+@keyframes rotatePhoneHint {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  55%,
+  80% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 /* Overlay Modals */
@@ -1191,20 +1281,25 @@ body {
     font-size: 0.84rem;
   }
 
-  .skill-dock {
-    width: calc(100vw - 16px);
-    justify-content: space-between;
+  .joystick-base {
+    width: 102px;
+    height: 102px;
+  }
+
+  .joystick-knob {
+    width: 42px;
+    height: 42px;
+  }
+
+  .skill-grid-pad {
+    grid-template-columns: repeat(2, 64px);
     gap: 5px;
-    padding: 5px 6px;
+    padding: 5px;
   }
 
-  .skill-btn {
-    min-width: 0;
-    flex: 1;
-    padding: 5px 4px;
-  }
-
-  .skill-name {
+  .touch-drop-btn {
+    width: 68px;
+    height: 68px;
     font-size: 0.72rem;
   }
 
@@ -1237,5 +1332,117 @@ body {
 
   .skin-card.flagship-skin {
     grid-column: auto;
+  }
+}
+
+/* Mobile Landscape Short-Height Optimization (e.g. 844x390, 915x412) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hud-bar {
+    top: max(6px, env(safe-area-inset-top));
+    gap: 6px;
+  }
+
+  .hud-pill {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+
+  .hud-value {
+    font-size: 0.82rem;
+  }
+
+  .hearts-row {
+    padding: 4px 8px;
+  }
+
+  .heart-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.88rem;
+  }
+
+  .joystick-zone {
+    left: max(18px, env(safe-area-inset-left));
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .joystick-base {
+    width: 106px;
+    height: 106px;
+  }
+
+  .joystick-knob {
+    width: 44px;
+    height: 44px;
+  }
+
+  .right-action-dock {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .skill-grid-pad {
+    grid-template-columns: repeat(2, 68px);
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .skill-btn {
+    padding: 4px 4px;
+  }
+
+  .skill-key {
+    display: none;
+  }
+
+  .skill-name {
+    font-size: 0.72rem;
+  }
+
+  .touch-drop-btn {
+    width: 72px;
+    height: 72px;
+    font-size: 0.76rem;
+  }
+
+  .overlay-backdrop {
+    padding: 8px 14px;
+  }
+
+  .modal-card {
+    width: min(680px, 96vw);
+    max-height: calc(100dvh - 14px);
+    padding: 10px 16px 12px;
+    border-radius: 18px;
+  }
+
+  .hero-badge {
+    display: none;
+  }
+
+  .game-title {
+    font-size: 1.24rem;
+  }
+
+  .game-subtitle {
+    font-size: 0.74rem;
+  }
+
+  .modal-tabs {
+    margin-top: 6px;
+  }
+
+  .skin-grid {
+    max-height: 180px;
+  }
+
+  .controls-hint {
+    display: none;
   }
 }

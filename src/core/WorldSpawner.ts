@@ -46,8 +46,9 @@ export class WorldSpawner {
     spawnX: number,
     level: LevelConfig,
     difficulty: number,
-    isMobileNarrow: boolean,
-    extraSmokingBonus = 0
+    isCompactViewport: boolean,
+    extraSmokingBonus = 0,
+    heightScale = 1
   ): HouseWithChimney {
     const stylePool =
       level.houseStyles.length > 0 ? level.houseStyles : ['cottage' as HouseStyle];
@@ -55,7 +56,7 @@ export class WorldSpawner {
     const style = stylePool[Math.floor(Math.random() * stylePool.length)];
 
     const palette = HOUSE_PALETTES[Math.floor(Math.random() * HOUSE_PALETTES.length)];
-    const screenScale = isMobileNarrow ? 0.86 : 1;
+    const screenScale = isCompactViewport ? 0.84 : 1;
 
     let width = Math.round((130 + Math.random() * 54) * screenScale);
     let bodyHeight = Math.round(78 + Math.random() * 44);
@@ -158,8 +159,8 @@ export class WorldSpawner {
       style,
       x: spawnX,
       width,
-      bodyHeight,
-      roofHeight,
+      bodyHeight: Math.round(bodyHeight * heightScale),
+      roofHeight: Math.round(roofHeight * heightScale),
       wallColor,
       roofColor,
       delivered: false,

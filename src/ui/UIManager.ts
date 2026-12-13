@@ -21,6 +21,7 @@ import type {
   SleighSkinId
 } from '../types/game';
 import { CardGenerator } from './CardGenerator';
+import { VirtualJoystick } from './JoystickControl';
 
 export interface UIActions {
   onSelectLevel: (levelId: string) => LevelConfig;
@@ -37,8 +38,10 @@ export interface UIActions {
 
 export class UIManager {
   private readonly hudBar = this.mustGet('hud-bar');
-  private readonly skillDock = this.mustGet('skill-dock');
-  private readonly touchControls = this.mustGet('touch-controls');
+  private readonly joystickZone = this.mustGet('joystick-zone');
+  private readonly rightActionDock = this.mustGet('right-action-dock');
+  private readonly rotateOverlay = this.mustGet('rotate-overlay');
+  private readonly joystick: VirtualJoystick;
   private readonly hudStagePill = this.mustGet('hud-stage-pill');
   private readonly hudStageProgress = this.mustGet('hud-stage-progress');
   private readonly hudScore = this.mustGet('hud-score');
@@ -251,8 +254,18 @@ export class UIManager {
       this.syncMuteIcon(muted);
     });
 
+    this.mustGet('btn-dismiss-rotate').addEventListener('click', () => {
+      this.rotateOverlay.classList.add('dismissed');
+    });
+
+    this.joystick = new VirtualJoystick(
+      this.mustGet('virtual-joystick'),
+      this.mustGet('joystick-knob'),
+      (nx, ny) => input.setJoystickVector(nx, ny)
+    );
+
     this.bindSkillButtons(input);
-    this.bindTouchControls(input);
+    this.bindTouchDropButton(input);
     this.syncEquippedSkinHeader(this.progressStore.getSelectedSkin());
     this.renderTutorialBanner();
     this.renderLevelSelector();
@@ -286,8 +299,9 @@ export class UIManager {
     this.updateStartButtonLabel();
 
     this.hudBar.classList.add('hidden');
-    this.skillDock.classList.add('hidden');
-    this.touchControls.classList.add('hidden');
+    this.joystickZone.classList.add('hidden');
+    this.rightActionDock.classList.add('hidden');
+    this.joystick.reset();
     this.modalPause.classList.add('hidden');
     this.modalEnd.classList.add('hidden');
     this.modalCard.classList.add('hidden');
@@ -307,8 +321,10 @@ export class UIManager {
     this.modalEnd.classList.add('hidden');
     this.modalCard.classList.add('hidden');
     this.hudBar.classList.remove('hidden');
-    this.skillDock.classList.remove('hidden');
-    this.touchControls.classList.remove('hidden');
+    this.joystickZone.classList.remove('hidden');
+    this.rightActionDock.classList.remove('hidden');
+    this.joystick.reset();
+    this.tryLockLandscapeOnMobile();
     this.btnPause.textContent = '⏸️';
 
     this.labelRightSkill.textContent = `✨ ${skin.rightSkillName}`;
@@ -321,14 +337,18 @@ export class UIManager {
   }
 
   public setPausedModalVisible(visible: boolean): void {
+    if (visible) {
+      this.joystick.reset();
+    }
     this.modalPause.classList.toggle('hidden', !visible);
     this.btnPause.textContent = visible ? '▶️' : '⏸️';
   }
 
   public showEndModal(summary: GameStatsSummary): void {
     this.lastSummary = summary;
-    this.skillDock.classList.add('hidden');
-    this.touchControls.classList.add('hidden');
+    this.joystickZone.classList.add('hidden');
+    this.rightActionDock.classList.add('hidden');
+    this.joystick.reset();
     this.modalPause.classList.add('hidden');
     this.modalCard.classList.add('hidden');
     this.modalEnd.classList.remove('hidden');
@@ -844,42 +864,29 @@ export class UIManager {
     wire(this.btnSkillRight, () => input.requestRightSkill());
   }
 
-  private bindTouchControls(input: InputController): void {
+  private bindTouchDropButton(input: InputController): void {
     const dropBtn = this.mustGet('btn-touch-drop');
     dropBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       e.stopPropagation();
       input.requestDrop();
     });
+  }
 
-    const dirButtons = document.querySelectorAll<HTMLButtonElement>('.touch-dir-btn');
-    dirButtons.forEach((btn) => {
-      const dir = btn.dataset.dir as 'left' | 'right' | 'up' | 'down' | undefined;
-      if (!dir) return;
-
-      const press = (e: PointerEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        btn.setPointerCapture(e.pointerId);
-        btn.classList.add('active');
-        input.setVirtualDirection(dir, true);
+  private tryLockLandscapeOnMobile(): void {
+    const isTouchDevice =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 960;
+    if (!isTouchDevice) return;
+    try {
+      const orientation = screen.orientation as ScreenOrientation & {
+        lock?: (mode: string) => Promise<void>;
       };
-
-      const release = (e: PointerEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        btn.classList.remove('active');
-        input.setVirtualDirection(dir, false);
-      };
-
-      btn.addEventListener('pointerdown', press);
-      btn.addEventListener('pointerup', release);
-      btn.addEventListener('pointercancel', release);
-      btn.addEventListener('lostpointercapture', () => {
-        btn.classList.remove('active');
-        input.setVirtualDirection(dir, false);
-      });
-    });
+      if (orientation && typeof orientation.lock === 'function') {
+        void orientation.lock('landscape').catch(() => {});
+      }
+    } catch {
+      // Orientation lock is not supported on all mobile browsers (e.g., iOS Safari)
+    }
   }
 
   private mustGet(id: string): HTMLElement {

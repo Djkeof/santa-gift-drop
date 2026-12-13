@@ -190,15 +190,17 @@ export class GameEngine {
   public setViewport(width: number, height: number): void {
     const prevWidth = this.worldWidth;
     this.worldWidth = Math.max(320, width);
-    this.worldHeight = Math.max(460, height);
-    this.groundY = Math.round(this.worldHeight * (1 - GAME_CONFIG.groundHeightRatio));
+    this.worldHeight = Math.max(300, height);
+    const groundRatio = this.worldHeight < 460 ? 0.095 : GAME_CONFIG.groundHeightRatio;
+    this.groundY = Math.round(this.worldHeight * (1 - groundRatio));
 
-    const scale = this.worldWidth < 540 ? 0.82 : 1;
+    const isCompact = this.worldWidth < 540 || this.worldHeight < 460;
+    const scale = isCompact ? 0.78 : 1;
     this.sleigh.width = Math.round(GAME_CONFIG.sleighWidth * scale);
     this.sleigh.height = Math.round(GAME_CONFIG.sleighHeight * scale);
 
     if (this.snowflakes.length === 0 || Math.abs(this.worldWidth - prevWidth) > 140) {
-      const count = this.worldWidth < 540 ? 58 : 95;
+      const count = isCompact ? 56 : 95;
       this.snowflakes = this.spawner.createInitialSnowflakes(
         this.worldWidth,
         this.worldHeight,
@@ -590,15 +592,17 @@ export class GameEngine {
     this.sleigh.invulnerableTimer = 0;
     this.sleigh.bobPhase = 0;
 
-    const isNarrow = this.worldWidth < 540;
+    const isCompact = this.worldWidth < 540 || this.worldHeight < 460;
+    const heightScale = this.worldHeight < 460 ? 0.68 : 1;
     let cursorX = Math.round(this.worldWidth * 0.35);
     while (cursorX < this.worldWidth + 320) {
       const house = this.spawner.spawnHouse(
         cursorX,
         this.currentLevel,
         0,
-        isNarrow,
-        this.affixSet.has('smokyTown') ? 0.35 : 0
+        isCompact,
+        this.affixSet.has('smokyTown') ? 0.35 : 0,
+        heightScale
       );
       this.houses.push(house);
       cursorX += house.width + Math.round(52 + Math.random() * 76);
@@ -1081,8 +1085,8 @@ export class GameEngine {
   private clampSleighBounds(): void {
     const minX = 16;
     const maxX = Math.max(minX + 20, this.worldWidth - this.sleigh.width - 16);
-    const minY = 58;
-    const maxY = Math.max(minY + 40, this.worldHeight * 0.46);
+    const minY = this.worldHeight < 460 ? 44 : 58;
+    const maxY = Math.max(minY + 34, this.worldHeight * 0.48);
 
     if (this.sleigh.x < minX) {
       this.sleigh.x = minX;
@@ -1184,20 +1188,22 @@ export class GameEngine {
     this.ensureHousesPopulated(difficulty, isNarrow);
   }
 
-  private ensureHousesPopulated(difficulty: number, isNarrow: boolean): void {
+  private ensureHousesPopulated(difficulty: number, isCompact: boolean): void {
+    const heightScale = this.worldHeight < 460 ? 0.68 : 1;
     let rightmost = 160;
     for (const h of this.houses) {
       rightmost = Math.max(rightmost, h.x + h.width);
     }
 
     while (rightmost < this.worldWidth + 280) {
-      const gap = Math.round((44 + Math.random() * 82) * (isNarrow ? 0.85 : 1));
+      const gap = Math.round((44 + Math.random() * 82) * (isCompact ? 0.85 : 1));
       const nextHouse = this.spawner.spawnHouse(
         rightmost + gap,
         this.currentLevel,
         difficulty,
-        isNarrow,
-        this.affixSet.has('smokyTown') ? 0.35 : 0
+        isCompact,
+        this.affixSet.has('smokyTown') ? 0.35 : 0,
+        heightScale
       );
       this.houses.push(nextHouse);
       rightmost = nextHouse.x + nextHouse.width;

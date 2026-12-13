@@ -7,12 +7,8 @@ export interface InputCallbacks {
 
 export class InputController {
   private readonly keys = new Set<string>();
-  private readonly virtualDirs = {
-    left: false,
-    right: false,
-    up: false,
-    down: false
-  };
+  private joystickX = 0;
+  private joystickY = 0;
 
   private dropQueued = false;
   private dashQueued = false;
@@ -57,19 +53,15 @@ export class InputController {
     this.rightSkillQueued = true;
   }
 
-  public setVirtualDirection(
-    dir: 'left' | 'right' | 'up' | 'down',
-    pressed: boolean
-  ): void {
-    this.virtualDirs[dir] = pressed;
+  public setJoystickVector(nx: number, ny: number): void {
+    this.joystickX = Math.max(-1, Math.min(1, nx));
+    this.joystickY = Math.max(-1, Math.min(1, ny));
   }
 
   public resetState(): void {
     this.keys.clear();
-    this.virtualDirs.left = false;
-    this.virtualDirs.right = false;
-    this.virtualDirs.up = false;
-    this.virtualDirs.down = false;
+    this.joystickX = 0;
+    this.joystickY = 0;
     this.dropQueued = false;
     this.dashQueued = false;
     this.shieldQueued = false;
@@ -81,33 +73,24 @@ export class InputController {
   }
 
   public poll(): PlayerControlInput {
-    let moveX = 0;
-    let moveY = 0;
+    let moveX = this.joystickX;
+    let moveY = this.joystickY;
 
-    if (
-      this.keys.has('ArrowLeft') ||
-      this.keys.has('KeyA') ||
-      this.virtualDirs.left
-    ) {
+    if (this.keys.has('ArrowLeft') || this.keys.has('KeyA')) {
       moveX -= 1;
     }
-    if (
-      this.keys.has('ArrowRight') ||
-      this.keys.has('KeyD') ||
-      this.virtualDirs.right
-    ) {
+    if (this.keys.has('ArrowRight') || this.keys.has('KeyD')) {
       moveX += 1;
     }
-    if (this.keys.has('ArrowUp') || this.keys.has('KeyW') || this.virtualDirs.up) {
+    if (this.keys.has('ArrowUp') || this.keys.has('KeyW')) {
       moveY -= 1;
     }
-    if (
-      this.keys.has('ArrowDown') ||
-      this.keys.has('KeyS') ||
-      this.virtualDirs.down
-    ) {
+    if (this.keys.has('ArrowDown') || this.keys.has('KeyS')) {
       moveY += 1;
     }
+
+    moveX = Math.max(-1, Math.min(1, moveX));
+    moveY = Math.max(-1, Math.min(1, moveY));
 
     const input: PlayerControlInput = {
       moveX,
